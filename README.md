@@ -4,6 +4,48 @@
 
 This Next.js starter is powered by [TinaCMS](https://app.tina.io) for you and your team to visually live edit the structured content of your website. ✨
 
+## Tujuan repo
+
+Eksperimen/kerja TinaCMS: situs Next.js yang isinya (Markdown + JSON di `content/`) diedit visual lewat `/admin` memakai TinaCMS, lalu dibaca lewat Tina GraphQL API. Dipakai untuk menyiapkan alur konten yang bisa diedit non-teknis sebelum dipakai di situs produksi.
+
+Default branch: `main`.
+
+## Pemilik
+
+- **Organisasi:** Al-Qolam / Nafi Group
+- **Pemilik produk:** **Ibrahim Nurul Huda (`@herbras`)** — pemilik akun Tina Cloud bila dipakai.
+- **Pelacakan kerja:** Multica workspace `nafis-group`.
+
+## Stack & cara menjalankan
+
+| Lapisan | Nilai |
+|---|---|
+| Framework | Next.js (`next.config.ts`, dev memakai Turbopack), React 18 |
+| CMS | TinaCMS (`@tinacms/cli` 1.10), konten Markdown/JSON di `content/`, skema di `tina/` |
+| Gaya | PostCSS + Tailwind, styled-components |
+| Lint | Biome 1.9 |
+| Runtime | Node.js versi di `.nvmrc` |
+
+```bash
+pnpm install            # atau bun install (ada bun.lock)
+pnpm run dev            # tinacms dev + next dev --turbopack
+pnpm run build          # tinacms build && next build
+pnpm run lint           # biome lint
+```
+
+`bun run build-local` membangun tanpa memanggil Tina Cloud (`--local --skip-indexing --skip-cloud-checks`) — pakai ini kalau tidak ada kredensial Tina.
+
+## Cara deploy
+
+Starter ini dirancang untuk **Vercel** + Tina Cloud: `/admin` dipakai untuk mengedit, hasil build adalah situs Next.js biasa. Belum ada workflow CI atau proyek Vercel yang terpasang di repo ini, dan `TINA_*` belum diisi — lihat `.env.example`. Deploy butuh izin pemilik produk.
+
+## Tautan handbook
+
+- [Founderplus Product & Tech Handbook](https://handbook.founderplus.app/) — cara kerja produk & engineering Nafi Group
+- [Panduan Kontribusi Al-Qolam (`CONTRIBUTING.md`)](https://github.com/Al-Qolam/.github/blob/main/CONTRIBUTING.md) — aturan wajib kontributor & agent
+- [Nafi Infra (`Al-Qolam/nafi-infra`)](https://github.com/Al-Qolam/nafi-infra) — infrastruktur bersama dan kokpit
+- [Dokumentasi TinaCMS](https://tina.io/docs/) — skema, GraphQL API, dan `tinacms dev`
+
 The content is managed through Markdown and JSON files stored in your GitHub repository, and queried through Tina GraphQL API.
 
 ### Features
